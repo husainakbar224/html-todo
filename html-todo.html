@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Todo</title>
+<style>
+body{font:16px/1.6 system-ui;background:#0b1220;color:#eef3fb;margin:0;padding:24px}
+.container{max-width:700px;margin-inline:auto}
+input,button{padding:10px;border-radius:10px;border:1px solid #1e2a44;background:#121a2b;color:#eef3fb}
+button{background:#1d74e4;border:none}
+.item{display:flex;align-items:center;gap:10px;background:#121a2b;border:1px solid #1e2a44;border-radius:10px;padding:10px;margin-top:8px}
+.item.done{opacity:.6;text-decoration:line-through}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>✅ Todo</h1>
+  <input id="task" placeholder="Add a task...">
+  <button id="add">Add</button>
+  <div id="list"></div>
+</div>
+<script>
+const key='todo-v1'; const task=document.getElementById('task'); const list=document.getElementById('list');
+let items=JSON.parse(localStorage.getItem(key)||'[]');
+function save(){localStorage.setItem(key,JSON.stringify(items));}
+function render(){list.innerHTML='';items.forEach((t,i)=>{const d=document.createElement('div');d.className='item'+(t.done?' done':'');d.innerHTML=
+  '<input type=checkbox '+(t.done?'checked':'')+' onchange="toggle('+i+')">'+
+  '<span style="flex:1">'+t.text+'</span>'+
+  '<button onclick="del('+i+')">🗑</button>';list.appendChild(d);});save();}
+function del(i){items.splice(i,1);render();}
+function toggle(i){items[i].done=!items[i].done;render();}
+document.getElementById('add').onclick=()=>{const v=task.value.trim();if(v){items.push({text:v,done:false});task.value='';render();}};
+render();
+</script>
+</body>
+</html>
